@@ -449,6 +449,11 @@ Enable **Objects → Tagesstatistiken** for kWh tiles; enable **Leistungsflüsse
 
 ## Changelog
 
+### 0.10.116
+
+- **Fix (#31):** Stop logging `Python dependencies already OK` on every poll — cache successful deps check; routine line at debug
+- **Deps (#29/#28):** `@iobroker/testing` ^6.3.4
+
 ### 0.10.115
 
 - **Fix (#27):** Repo checker **E1144** — translate `common.news` locales for 0.10.114 (and ship localized 0.10.115 news)

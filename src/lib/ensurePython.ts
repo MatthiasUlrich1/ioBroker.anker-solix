@@ -40,7 +40,18 @@ export function runPythonInstaller(pythonPath: string, log?: ioBroker.Logger): P
 		proc.on("close", code => {
 			const text = (stdout + stderr).trim();
 			if (text) {
-				log?.info?.(text);
+				// Issue #31: "already OK" is routine — debug only; real install output stays info
+				for (const line of text.split(/\r?\n/)) {
+					const trimmed = line.trim();
+					if (!trimmed) {
+						continue;
+					}
+					if (/already OK/i.test(trimmed)) {
+						log?.debug?.(trimmed);
+					} else {
+						log?.info?.(trimmed);
+					}
+				}
 			}
 			resolve({
 				ok: code === 0,

@@ -62,6 +62,7 @@ class AnkerSolix extends utils.Adapter {
 	private siteSolarbanks = new Map<string, string[]>();
 	private pollAfterControlTimer: AdapterTimer | undefined;
 	private pollInFlight = false;
+	private pythonDepsVerified = false;
 	private modbusChannel: ModbusChannel | undefined;
 	private offBridgeDeviceEvent: (() => void) | undefined;
 	private statisticsPathHintLogged = false;
@@ -186,10 +187,17 @@ class AnkerSolix extends utils.Adapter {
 		if (!force && this.config.autoInstallPython === false) {
 			return true;
 		}
+		// Issue #31: skip reinstall-check every poll once deps verified (force still re-runs)
+		if (!force && this.pythonDepsVerified) {
+			return true;
+		}
 		const result = await runPythonInstaller(this.config.pythonPath || "", this.log);
 		await this.setState("info.pythonReady", result.ok, true);
 		if (!result.ok) {
+			this.pythonDepsVerified = false;
 			this.log.warn(`Python setup: ${result.message}`);
+		} else {
+			this.pythonDepsVerified = true;
 		}
 		return result.ok;
 	}

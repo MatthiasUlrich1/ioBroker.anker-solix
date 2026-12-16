@@ -52,6 +52,7 @@ class AnkerSolix extends utils.Adapter {
   siteSolarbanks = /* @__PURE__ */ new Map();
   pollAfterControlTimer;
   pollInFlight = false;
+  pythonDepsVerified = false;
   modbusChannel;
   offBridgeDeviceEvent;
   statisticsPathHintLogged = false;
@@ -162,10 +163,16 @@ class AnkerSolix extends utils.Adapter {
     if (!force && this.config.autoInstallPython === false) {
       return true;
     }
+    if (!force && this.pythonDepsVerified) {
+      return true;
+    }
     const result = await (0, import_ensurePython.runPythonInstaller)(this.config.pythonPath || "", this.log);
     await this.setState("info.pythonReady", result.ok, true);
     if (!result.ok) {
+      this.pythonDepsVerified = false;
       this.log.warn(`Python setup: ${result.message}`);
+    } else {
+      this.pythonDepsVerified = true;
     }
     return result.ok;
   }

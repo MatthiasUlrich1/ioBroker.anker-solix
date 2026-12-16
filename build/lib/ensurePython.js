@@ -60,10 +60,20 @@ function runPythonInstaller(pythonPath, log) {
       stderr += c.toString();
     });
     proc.on("close", (code) => {
-      var _a;
+      var _a, _b;
       const text = (stdout + stderr).trim();
       if (text) {
-        (_a = log == null ? void 0 : log.info) == null ? void 0 : _a.call(log, text);
+        for (const line of text.split(/\r?\n/)) {
+          const trimmed = line.trim();
+          if (!trimmed) {
+            continue;
+          }
+          if (/already OK/i.test(trimmed)) {
+            (_a = log == null ? void 0 : log.debug) == null ? void 0 : _a.call(log, trimmed);
+          } else {
+            (_b = log == null ? void 0 : log.info) == null ? void 0 : _b.call(log, trimmed);
+          }
+        }
       }
       resolve({
         ok: code === 0,

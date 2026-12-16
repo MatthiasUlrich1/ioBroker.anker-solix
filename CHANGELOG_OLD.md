@@ -196,3 +196,9 @@ See git history / GitHub releases for 0.9.x notes (login cache, entity groups, c
 ### 0.10.106
 - Pruned from common.news when adding 0.10.113 GitHub interim (#26).
 
+
+## 0.10.108
+
+- **en:** Solarbank 3: expansion battery SOC/SOH/temp and per-input PV power (pv_1…4) with names (#20)
+- **de:** Solarbank 3: Erweiterungsakku SOC/SOH/Temp und PV-Leistung pro Eingang (pv_1…4) inkl. Namen (#20)
+
