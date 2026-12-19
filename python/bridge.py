@@ -616,6 +616,12 @@ async def _set_ac_charge_limit(
         ):
             await _api_set_ac_input_only(api, device_id, limit)
             return {"mqtt": True, "cmd": cmd}
+    # PPS (C300X etc.) only honour the MQTT command. Cloud attribute writes
+    # can return OK while the power station stays unchanged.
+    if str(device.get("type") or "").lower() in {"pps", "solarbank_pps"}:
+        raise RuntimeError(
+            "ac_input_limit rejected (MQTT control failed; ensure MQTT is on and device is online)"
+        )
     api_ok = await _api_set_ac_input_only(api, device_id, limit)
     if api_ok:
         return {"api": True}

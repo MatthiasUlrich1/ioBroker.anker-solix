@@ -165,7 +165,7 @@ async function syncSolarbankInfo(adapter, hierarchy, channelPath, info) {
   }
 }
 async function syncDevicesFast(adapter, devices) {
-  var _a;
+  var _a, _b;
   const curtailmentHost = adapter;
   for (const device of devices) {
     const channelPath = `${adapter.namespace}.${channelForDevice(device.info)}`;
@@ -190,6 +190,7 @@ async function syncDevicesFast(adapter, devices) {
         }
       }
     }
+    let missingObject = false;
     for (const entityId of entityIds) {
       if (!(0, import_entityGroups.isEntityEnabled)(entityId, adapter.config)) {
         continue;
@@ -201,8 +202,30 @@ async function syncDevicesFast(adapter, devices) {
       const meta = import_entities.ENTITY_MAP.get(entityId);
       const kind = (_a = meta == null ? void 0 : meta.kind) != null ? _a : "sensor";
       const stateId = isSystemLifetimeStatistic(entityId, device.info.type) ? lifetimeStatisticsStatePath(channelPath, entityId) : kind === "statistics" ? statisticsStatePath(channelPath, entityId) : `${channelPath}.${kind === "sensor" ? "sensors" : "control"}.${entityId}`;
+      if (!await adapter.getObjectAsync(stateId)) {
+        missingObject = true;
+        break;
+      }
+    }
+    if (missingObject) {
+      await syncDevices(adapter, [device]);
+    }
+    for (const entityId of entityIds) {
+      if (!(0, import_entityGroups.isEntityEnabled)(entityId, adapter.config)) {
+        continue;
+      }
+      const value = device.entities[entityId];
+      if (value === null || value === void 0) {
+        continue;
+      }
+      const meta = import_entities.ENTITY_MAP.get(entityId);
+      const kind = (_b = meta == null ? void 0 : meta.kind) != null ? _b : "sensor";
+      const stateId = isSystemLifetimeStatistic(entityId, device.info.type) ? lifetimeStatisticsStatePath(channelPath, entityId) : kind === "statistics" ? statisticsStatePath(channelPath, entityId) : `${channelPath}.${kind === "sensor" ? "sensors" : "control"}.${entityId}`;
       const stateType = resolveStateType(meta, value);
       const stateVal = coerceStateValue(stateType, value);
+      if (!await adapter.getObjectAsync(stateId)) {
+        continue;
+      }
       await adapter.setState(stateId, stateVal, true);
       if (typeof stateVal === "number") {
         device.entities[entityId] = stateVal;

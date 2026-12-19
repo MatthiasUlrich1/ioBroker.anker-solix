@@ -1309,6 +1309,7 @@ EXTENDED_CONTROL_ENTITIES: list[dict[str, Any]] = [
         "min": 80,
         "max": 100,
         "groups": [GROUP_PPS],
+        "require_any_keys": ["max_soc"],
     },
     {
         "id": "pps_min_soc",
@@ -1321,6 +1322,7 @@ EXTENDED_CONTROL_ENTITIES: list[dict[str, Any]] = [
         "min": 1,
         "max": 20,
         "groups": [GROUP_PPS],
+        "require_any_keys": ["min_soc", "power_cutoff"],
     },
 ]
 

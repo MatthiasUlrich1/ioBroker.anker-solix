@@ -214,6 +214,31 @@ async function syncDevicesFast(adapter: ioBroker.Adapter, devices: BridgeDevice[
 			}
 		}
 
+		let missingObject = false;
+		for (const entityId of entityIds) {
+			if (!isEntityEnabled(entityId, adapter.config)) {
+				continue;
+			}
+			const value = device.entities[entityId];
+			if (value === null || value === undefined) {
+				continue;
+			}
+			const meta = ENTITY_MAP.get(entityId);
+			const kind = meta?.kind ?? "sensor";
+			const stateId = isSystemLifetimeStatistic(entityId, device.info.type)
+				? lifetimeStatisticsStatePath(channelPath, entityId)
+				: kind === "statistics"
+					? statisticsStatePath(channelPath, entityId)
+					: `${channelPath}.${kind === "sensor" ? "sensors" : "control"}.${entityId}`;
+			if (!(await adapter.getObjectAsync(stateId))) {
+				missingObject = true;
+				break;
+			}
+		}
+		if (missingObject) {
+			await syncDevices(adapter, [device]);
+		}
+
 		for (const entityId of entityIds) {
 			if (!isEntityEnabled(entityId, adapter.config)) {
 				continue;
@@ -232,6 +257,9 @@ async function syncDevicesFast(adapter: ioBroker.Adapter, devices: BridgeDevice[
 
 			const stateType = resolveStateType(meta, value);
 			const stateVal = coerceStateValue(stateType, value);
+			if (!(await adapter.getObjectAsync(stateId))) {
+				continue;
+			}
 			await adapter.setState(stateId, stateVal, true);
 			if (typeof stateVal === "number") {
 				device.entities[entityId] = stateVal;

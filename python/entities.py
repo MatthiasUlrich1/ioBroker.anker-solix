@@ -694,6 +694,11 @@ def writable_controls_for_device(
     if "ac_fast_charge_switch" in controls:
         if dev_type != SOLARBANK or int(data.get("generation") or 0) < 2:
             controls = [c for c in controls if c != "ac_fast_charge_switch"]
+    # C300X/A1723 and similar PPS have no SOC loading limits in MQTT.
+    if "pps_max_soc" in controls and pick_value(data, ["max_soc"]) is None:
+        controls = [c for c in controls if c != "pps_max_soc"]
+    if "pps_min_soc" in controls and pick_value(data, ["min_soc", "power_cutoff"]) is None:
+        controls = [c for c in controls if c != "pps_min_soc"]
     if "max_total_ac_output" in controls:
         if not (config or {}).get("mqttUsage"):
             controls = [c for c in controls if c != "max_total_ac_output"]
@@ -816,7 +821,7 @@ def extract_entities(data: dict, config: dict | None = None) -> dict[str, Any]:
             continue
         req_types = spec.get("require_types") or []
         req_keys = spec.get("require_any_keys") or []
-        if req_types and dev_type in req_types and req_keys:
+        if req_keys and (not req_types or dev_type in req_types):
             skip_key_gate = (
                 dev_type == COMBINER and spec["id"] == "ac_output_limit"
             )

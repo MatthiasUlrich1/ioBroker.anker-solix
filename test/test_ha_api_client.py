@@ -57,6 +57,7 @@ def test_stuck_startup_state_still_fetches_daily_energy(
     client.api.getCaches = MagicMock(return_value={})  # type: ignore[method-assign]
     client.api.sites = {"s1": {"energy_details": {"today": {"solar_production": "1.2"}}}}
     client.api.mqttsession = None
+    client._mqtt_usage = False
     client._refresh_power_limits = AsyncMock(return_value=None)  # type: ignore[method-assign]
 
     import asyncio
@@ -136,3 +137,22 @@ def test_ensure_mqtt_realtime_skips_passive_and_recent(
 
     passive.realtime_trigger.assert_not_awaited()
     recent.realtime_trigger.assert_not_awaited()
+
+
+def test_first_poll_forces_device_details(client: IoBrokerAnkerApiClient) -> None:
+    """Restart must refresh device details even if poll_client_state kept intervalcount."""
+    client._intervalcount = 5
+    client._force_details_once = True
+    client.api.update_sites = AsyncMock(return_value=None)  # type: ignore[method-assign]
+    client.api.update_device_details = AsyncMock(return_value=None)  # type: ignore[method-assign]
+    client.api.update_site_details = AsyncMock(return_value=None)  # type: ignore[method-assign]
+    client.api.getCaches = MagicMock(return_value={})  # type: ignore[method-assign]
+    client.api.mqttsession = None
+    client._refresh_power_limits = AsyncMock(return_value=None)  # type: ignore[method-assign]
+    client._mqtt_usage = False
+
+    result = asyncio.run(client.async_get_data())
+
+    client.api.update_device_details.assert_called_once()
+    assert result["refreshDetails"] is True
+    assert client._force_details_once is False

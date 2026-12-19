@@ -1,9 +1,22 @@
 {
 	"common": {
 		"name": "anker-solix",
-		"version": "0.10.116",
+		"version": "0.10.117",
 		"messagebox": true,
 		"news": {
+			"0.10.117": {
+				"en": "C300X/PPS (#33): MQTT reconnect each poll, first poll loads details, hide unsupported SOC limits, create missing MQTT states, PPS AC limit MQTT-only",
+				"de": "C300X/PPS (#33): MQTT-Reconnect bei jedem Poll, erster Poll lädt Details, ungestützte SOC-Limits ausblenden, fehlende MQTT-States anlegen, PPS-AC-Limit nur per MQTT",
+				"ru": "C300X/PPS (#33): переподключение MQTT на каждом опросе, первый опрос грузит детали, скрытие неподдерживаемых лимитов SOC, создание недостающих MQTT-состояний, лимит AC PPS только через MQTT",
+				"pt": "C300X/PPS (#33): reconexão MQTT em cada poll, primeiro poll carrega detalhes, ocultar limites SOC não suportados, criar estados MQTT em falta, limite AC PPS só via MQTT",
+				"nl": "C300X/PPS (#33): MQTT-reconnect bij elke poll, eerste poll laadt details, niet-ondersteunde SOC-limieten verbergen, ontbrekende MQTT-states aanmaken, PPS-AC-limiet alleen via MQTT",
+				"fr": "C300X/PPS (#33) : reconnexion MQTT à chaque poll, premier poll charge les détails, masquer les limites SOC non prises en charge, créer les états MQTT manquants, limite AC PPS uniquement via MQTT",
+				"it": "C300X/PPS (#33): riconnessione MQTT a ogni poll, primo poll carica i dettagli, nasconde limiti SOC non supportati, crea stati MQTT mancanti, limite AC PPS solo via MQTT",
+				"es": "C300X/PPS (#33): reconexión MQTT en cada poll, el primer poll carga detalles, oculta límites SOC no soportados, crea estados MQTT faltantes, límite AC PPS solo por MQTT",
+				"pl": "C300X/PPS (#33): ponowne łączenie MQTT przy każdym poll, pierwszy poll ładuje szczegóły, ukrycie nieobsługiwanych limitów SOC, tworzenie brakujących stanów MQTT, limit AC PPS tylko przez MQTT",
+				"uk": "C300X/PPS (#33): перепідключення MQTT на кожне опитування, перше опитування завантажує деталі, приховування непідтримуваних лімітів SOC, створення відсутніх MQTT-станів, ліміт AC PPS лише через MQTT",
+				"zh-cn": "C300X/PPS（#33）：每次轮询重连 MQTT、首次轮询加载详情、隐藏不支持的 SOC 限制、补建缺失 MQTT 状态、PPS 交流限值仅走 MQTT"
+			},
 			"0.10.116": {
 				"en": "Stop spam log \"Python dependencies already OK\" every poll (#31); @iobroker/testing 6.3.4 (#29/#28)",
 				"de": "Log-Spam „Python dependencies already OK“ bei jedem Poll gestoppt (#31); @iobroker/testing 6.3.4 (#29/#28)",
@@ -81,19 +94,6 @@
 				"pl": "SOC głównej baterii `device_soc` (#22); repo checker: @iobroker/testing 6.3.2, CI darwin/macos, testing-action-check@v2; PR #21 automerge Dependabot zamknięty — już w #14",
 				"uk": "SOC головної батареї `device_soc` (#22); перевірка репозиторію: @iobroker/testing 6.3.2, CI darwin/macos, testing-action-check@v2; PR #21 Dependabot automerge закрито — вже в #14",
 				"zh-cn": "主电池 SOC `device_soc`（#22）；仓库检查：@iobroker/testing 6.3.2、darwin/macos CI、testing-action-check@v2；Dependabot 自动合并 PR #21 已关闭（#14 已涵盖）"
-			},
-			"0.10.109": {
-				"en": "PPS S2000 (AS220): native MQTT classification (#24); SOLIX C300X (A1723): expanded MQTT telemetry and writable AC/DC, light, and display controls (#25)",
-				"de": "PPS S2000 (AS220): native MQTT-Klassifikation (#24); SOLIX C300X (A1723): erweiterte MQTT-Telemetrie und schreibbare AC/DC-, Licht- und Display-Steuerung (#25)",
-				"ru": "PPS S2000 (AS220): родная MQTT-классификация (#24); SOLIX C300X (A1723): расширенная MQTT-телеметрия и записываемое управление AC/DC, светом и дисплеем (#25)",
-				"pt": "PPS S2000 (AS220): classificação MQTT nativa (#24); SOLIX C300X (A1723): telemetria MQTT alargada e controlo gravável de AC/DC, luz e ecrã (#25)",
-				"nl": "PPS S2000 (AS220): native MQTT-classificatie (#24); SOLIX C300X (A1723): uitgebreide MQTT-telemetrie en schrijfbare AC/DC-, licht- en displaybediening (#25)",
-				"fr": "PPS S2000 (AS220) : classification MQTT native (#24) ; SOLIX C300X (A1723) : télémétrie MQTT étendue et contrôles AC/DC, lumière et affichage en écriture (#25)",
-				"it": "PPS S2000 (AS220): classificazione MQTT nativa (#24); SOLIX C300X (A1723): telemetria MQTT estesa e controlli AC/DC, luce e display scrivibili (#25)",
-				"es": "PPS S2000 (AS220): clasificación MQTT nativa (#24); SOLIX C300X (A1723): telemetría MQTT ampliada y controles escribibles de AC/DC, luz y pantalla (#25)",
-				"pl": "PPS S2000 (AS220): natywna klasyfikacja MQTT (#24); SOLIX C300X (A1723): rozszerzona telemetria MQTT i zapisywalne sterowanie AC/DC, światłem i wyświetlaczem (#25)",
-				"uk": "PPS S2000 (AS220): рідна MQTT-класифікація (#24); SOLIX C300X (A1723): розширена MQTT-телеметрія та записуване керування AC/DC, світлом і дисплеєм (#25)",
-				"zh-cn": "PPS S2000（AS220）：原生 MQTT 分类（#24）；SOLIX C300X（A1723）：扩展 MQTT 遥测及可写 AC/DC、灯光与显示控制（#25）"
 			}
 		},
 		"titleLang": {

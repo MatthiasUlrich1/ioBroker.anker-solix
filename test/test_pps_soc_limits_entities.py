@@ -49,3 +49,20 @@ def test_pps_min_soc_falls_back_to_power_cutoff_key() -> None:
     }
     entities = _extract(data)
     assert entities["pps_min_soc"] == "5"
+
+
+def test_c300x_without_soc_limits_hides_pps_soc_controls() -> None:
+    from entities import writable_controls_for_device  # noqa: PLC0415
+
+    data = {
+        "type": "pps",
+        "device_pn": "A1723",
+        "mqtt_data": {"battery_soc": 71, "ac_input_limit": 200},
+    }
+    entities = _extract(data)
+    writable = writable_controls_for_device(data, "pps", _CFG)
+    assert "pps_max_soc" not in entities
+    assert "pps_min_soc" not in entities
+    assert "pps_max_soc" not in writable
+    assert "pps_min_soc" not in writable
+    assert "ac_input_limit" in writable

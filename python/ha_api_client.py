@@ -87,6 +87,7 @@ class IoBrokerAnkerApiClient:
         self._state_path = cache_dir / "poll_client_state.json"
         self._logger = logger
         self._max_total_ac_applied: dict[str, int] = {}
+        self._force_details_once = True
         self._load_state()
 
     def _load_state(self) -> None:
@@ -220,7 +221,8 @@ class IoBrokerAnkerApiClient:
 
         self._intervalcount -= 1
         refresh_details = False
-        if self._intervalcount <= 0:
+        if self._force_details_once or self._intervalcount <= 0:
+            self._force_details_once = False
             refresh_details = True
             self.active_device_refresh = True
             self._logger.debug(
@@ -269,10 +271,12 @@ class IoBrokerAnkerApiClient:
 
         self._log_daily_energy_outcome(daily_energy_fetched)
 
-        if self._mqtt_usage and self.api.mqttsession and self.api.mqttsession.is_connected():
-            await self._ensure_mqtt_realtime()
-            self.api.update_device_mqtt()
-            self.reapply_max_total_ac_stamps()
+        if self._mqtt_usage:
+            await self.check_mqtt_session()
+            if self.api.mqttsession and self.api.mqttsession.is_connected():
+                await self._ensure_mqtt_realtime()
+                self.api.update_device_mqtt()
+                self.reapply_max_total_ac_stamps()
 
         self._save_state()
         return {
@@ -348,8 +352,23 @@ class IoBrokerAnkerApiClient:
                 self._mqtt_last_trigger.clear()
                 self._mqtt_trigger_warned.clear()
         else:
-            for mdev in self.mqtt_devices.values():
-                if not mdev.is_subscribed() and not self.subscribe_device(mdev.device):
+            mqtt_devs = [
+                dev for dev in self.api.devices.values() if dev.get("mqtt_supported")
+            ]
+            for dev in mqtt_devs:
+                sn = dev.get("device_sn")
+                if not sn:
+                    continue
+                mdev = self.mqtt_devices.get(sn)
+                if mdev is None:
+                    if not self.subscribe_device(dev):
+                        continue
+                    created = SolixMqttDeviceFactory(
+                        api_instance=self.api, device_sn=sn
+                    ).create_device()
+                    if created:
+                        self.mqtt_devices[sn] = created
+                elif not mdev.is_subscribed() and not self.subscribe_device(mdev.device):
                     mdev.mqttdata.clear()
             await self._ensure_mqtt_realtime()
 
