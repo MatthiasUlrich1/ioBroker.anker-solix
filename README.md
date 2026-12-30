@@ -905,6 +905,6 @@ Older release notes: [CHANGELOG_OLD.md](CHANGELOG_OLD.md) and git history.
 
 ## License
 
-Copyright (c) 2026 MatthiasUlrich1 info@my-smart-home-support.de
+Copyright (c) 2026-2027 MatthiasUlrich1 info@my-smart-home-support.de
 
 MIT — see [LICENSE](LICENSE)
